@@ -717,6 +717,193 @@
     .next-prayer-box small, .next-prayer-box .countdown-text { color: #fff; }
     .prayer-row { background: rgba(255,253,247,0.82); }
     html[data-theme="dark"] .prayer-row { background: var(--card-light); }
+
+    /* إصلاح أحجام صفحة المصحف */
+    .mushaf-nav-row { display:grid; grid-template-columns:1.35fr 1fr 54px 54px; gap:7px; align-items:center; }
+    .mushaf-nav-row button { min-height:48px; padding:9px 6px; font-size:0.92rem; line-height:1.35; }
+    .mushaf-position { font-size:1rem; padding-top:6px; }
+    .quran-text {
+      font-size:calc(1.34rem * var(--quran-font-scale, 1));
+      line-height:2.05; letter-spacing:0; word-spacing:0;
+      text-align:justify; text-align-last:right;
+    }
+    .mushaf-page { min-height:460px; padding:14px 14px 10px; }
+
+    /* ===== مطابقة الصورة المعتمدة ===== */
+    body { padding-bottom: 96px; }
+    .app { max-width: 460px; padding: 10px 14px 18px; }
+    header { position:relative; padding: 8px 58px 10px; margin-bottom: 10px; }
+    .header-ornament { color:#c9a84c; font-size:1rem; line-height:1; margin-bottom:-8px; }
+    header h1 { font-size:3rem; margin:0; }
+    header p { font-size:.92rem; }
+    header p::before, header p::after { content:" ─── "; color:rgba(166,124,18,.55); }
+    .header-settings, .header-bell {
+      position:absolute; top:18px; width:44px; height:44px; border-radius:50%;
+      background:rgba(255,253,247,.94); border:1px solid var(--border);
+      color:#075f43; box-shadow:0 7px 20px rgba(80,60,10,.14);
+      display:flex; align-items:center; justify-content:center; font-size:1.15rem; padding:0;
+    }
+    .header-settings { inset-inline-start:2px; }
+    .header-bell { inset-inline-end:2px; }
+    html[data-theme="dark"] .header-settings, html[data-theme="dark"] .header-bell { background:var(--card); color:var(--accent); }
+
+    .tip-card {
+      position:relative; overflow:hidden; display:grid; grid-template-columns:76px 1fr;
+      padding:0; min-height:112px; border-inline-start:none; border-radius:20px;
+      background:linear-gradient(90deg,#075f43 0 76px,#fffdf7 77px);
+    }
+    html[data-theme="dark"] .tip-card { background:linear-gradient(90deg,#075f43 0 76px,var(--card) 77px); }
+    .tip-icon {
+      align-self:center; justify-self:center; width:54px; height:54px; border-radius:50%;
+      border:2px solid #d9bc68; background:radial-gradient(circle,#0b8a5e,#04452f);
+      display:flex; align-items:center; justify-content:center; font-size:1.45rem;
+      box-shadow:0 8px 20px rgba(0,0,0,.22);
+    }
+    .tip-copy { padding:14px 16px 12px; }
+    .tip-copy h3 { color:var(--accent); font-size:.92rem; margin-bottom:3px; }
+    .tip-text { font-size:1.02rem; line-height:1.75; margin:0; color:#075f43; font-weight:650; }
+    html[data-theme="dark"] .tip-text { color:var(--text); }
+    .tip-source { margin-top:4px; }
+
+    .tasbih-stage { position:relative; padding:20px 0 8px; }
+    .stat-pill {
+      position:absolute; top:14px; z-index:3; background:rgba(255,253,247,.96);
+      border:1px solid rgba(166,124,18,.18); border-radius:999px; padding:6px 11px;
+      color:#43564f; font-size:.82rem; box-shadow:0 6px 16px rgba(80,60,10,.10);
+    }
+    .stat-pill strong { color:#075f43; }
+    .stat-pill-total { inset-inline-start:0; }
+    .stat-pill-goal { inset-inline-end:0; }
+    html[data-theme="dark"] .stat-pill { background:var(--card); color:var(--muted); }
+    .tasbih-circle {
+      width:min(76vw,262px); height:min(76vw,262px); margin:24px auto 18px;
+      padding:28px 24px; text-align:center;
+    }
+    .tasbih-circle::before {
+      inset:-18px;
+      background:repeating-conic-gradient(#087a52 0deg 6deg,transparent 6deg 11deg,#d9bc68 11deg 17deg,transparent 17deg 22deg,#f3ead2 22deg 27deg,transparent 27deg 33deg);
+      -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));
+      mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));
+      filter:drop-shadow(0 3px 3px rgba(80,60,10,.22));
+    }
+    .tasbih-circle::after {
+      content:"◆"; position:absolute; top:-25px; left:50%; transform:translateX(-50%);
+      color:#c9a84c; font-size:1.25rem; text-shadow:0 2px 5px rgba(80,60,10,.25);
+    }
+    .dhikr-display {
+      color:#fff; font-size:1.12rem; line-height:1.55; padding:0; max-width:190px;
+      font-family:"Amiri Quran","Traditional Arabic",serif;
+    }
+    .tasbih-divider { color:#d9bc68; font-size:.72rem; margin:5px 0 0; }
+    .tasbih-count { font-size:4.5rem; line-height:1.05; }
+    .tasbih-hint { font-size:.86rem; margin-top:2px; }
+    .tasbih-plus, .tasbih-reset {
+      position:absolute; bottom:18px; width:48px; height:48px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; padding:0; z-index:2;
+      box-shadow:0 9px 22px rgba(0,0,0,.24);
+    }
+    .tasbih-plus { inset-inline-end:-8px; background:linear-gradient(145deg,#e3c878,#b98d25); color:#fff; font-size:1.65rem; }
+    .tasbih-reset { inset-inline-start:-8px; background:#fffdf7; color:#075f43; border:1px solid #d9bc68; font-size:1.35rem; }
+
+    .goal-card { padding:16px 18px; border-radius:20px; }
+    .goal-head { display:flex; justify-content:space-between; align-items:center; }
+    .goal-title { color:#075f43; font-weight:800; font-size:1.08rem; }
+    html[data-theme="dark"] .goal-title { color:var(--text); }
+    .goal-icon { color:var(--accent); }
+    .goal-progress-text { direction:ltr; color:#075f43; font-weight:750; }
+    html[data-theme="dark"] .goal-progress-text { color:var(--accent); }
+    .goal-card .progress-bar-bg { margin:13px 0 11px; }
+    .goal-actions { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--muted); font-size:.82rem; }
+    .goal-actions > div { display:flex; gap:7px; flex:0 0 auto; }
+    .goal-change, .goal-reset { border-radius:999px; padding:7px 12px; font-size:.82rem; }
+    .goal-change { background:#fff8e8; color:#8a650d; border:1px solid #d9bc68; }
+    .goal-reset { background:transparent; color:var(--muted); border:1px solid var(--border); }
+
+    .dhikr-picker {
+      background:rgba(255,253,247,.82); border:1px solid var(--border); border-radius:16px;
+      padding:10px 14px; margin-bottom:12px;
+    }
+    html[data-theme="dark"] .dhikr-picker { background:var(--card); }
+    .dhikr-picker summary { cursor:pointer; color:#075f43; font-weight:750; text-align:center; }
+    html[data-theme="dark"] .dhikr-picker summary { color:var(--accent); }
+
+    .quick-grid { gap:10px; }
+    .quick-btn { min-height:92px; border-radius:18px; justify-content:center; }
+    .quick-icon {
+      width:52px; height:52px; border-radius:50%; background:#f3ead2; color:#a67c12;
+      display:flex; align-items:center; justify-content:center; font-size:1.45rem !important;
+    }
+    .quick-adhkar { background:#075f43; color:#fff; }
+
+    .mushaf-screen-head { padding:2px 0 12px; }
+    .mushaf-position { padding:0; }
+    .mushaf-surah-title { color:#075f43; font-family:"Amiri Quran","Traditional Arabic",serif; font-size:1.75rem; font-weight:800; line-height:1.35; }
+    html[data-theme="dark"] .mushaf-surah-title { color:var(--accent); }
+    .mushaf-title-rule { color:#c9a84c; font-size:.65rem; line-height:1; }
+    .mushaf-title-rule::before, .mushaf-title-rule::after { content:" ───── "; color:rgba(166,124,18,.5); }
+    .mushaf-page-label { color:var(--muted); font-size:.9rem; margin-top:3px; }
+    .mushaf-nav-row { display:grid; grid-template-columns:1fr 76px 1fr; gap:10px; align-items:center; margin-top:13px; }
+    .mushaf-nav-btn {
+      min-height:48px; border-radius:15px; background:#fffdf7; color:#075f43;
+      border:1px solid rgba(166,124,18,.18); box-shadow:0 8px 20px rgba(80,60,10,.11);
+      font-weight:750; padding:9px 8px;
+    }
+    html[data-theme="dark"] .mushaf-nav-btn { background:var(--card); color:var(--text); }
+    .mushaf-font-controls { display:grid; grid-template-columns:1fr 1fr; gap:4px; text-align:center; }
+    .mushaf-font-controls button {
+      width:36px; height:36px; border-radius:50%; padding:0; background:#fffdf7;
+      border:1px solid var(--border); color:#075f43; font-weight:800;
+    }
+    .mushaf-font-controls small { grid-column:1/-1; color:var(--muted); font-size:.68rem; }
+
+    .mushaf-page {
+      position:relative; border-radius:10px; padding:10px; min-height:560px;
+      background:linear-gradient(180deg,#fffaf0,#fffdf7 55%,#fff8e8);
+      border:1px solid #d9bc68;
+      box-shadow:0 16px 36px rgba(80,60,10,.18);
+    }
+    .mushaf-frame {
+      position:relative; min-height:538px; border:2px solid #c9a84c; outline:1px solid rgba(201,168,76,.55);
+      outline-offset:4px; padding:18px 18px 14px;
+    }
+    .mushaf-corner { position:absolute; color:#c9a84c; font-size:1.45rem; line-height:1; opacity:.85; }
+    .corner-tr { top:5px; inset-inline-start:7px; transform:scaleX(-1); }
+    .corner-tl { top:5px; inset-inline-end:7px; }
+    .corner-br { bottom:5px; inset-inline-start:7px; transform:rotate(180deg); }
+    .corner-bl { bottom:5px; inset-inline-end:7px; transform:rotate(180deg) scaleX(-1); }
+    .mushaf-topbar { padding:0 22px 7px; margin-bottom:4px; }
+    .mushaf-ornament { text-align:center; color:#c9a84c; font-size:.8rem; margin-bottom:10px; }
+    .surah-heading {
+      max-width:none; border-radius:3px; color:#fff8e8; border:2px solid #c9a84c;
+      background:linear-gradient(90deg,#04452f,#087a52 22%,#f7ecd0 50%,#087a52 78%,#04452f);
+      text-shadow:0 1px 3px rgba(0,0,0,.35); padding:8px 14px; margin:8px 0 12px;
+      font-family:"Amiri Quran","Traditional Arabic",serif; font-size:1.45rem;
+    }
+    .quran-text {
+      font-size:calc(1.38rem * var(--quran-font-scale,1));
+      line-height:2.12; text-align:justify; text-align-last:right;
+      word-spacing:0; letter-spacing:0; padding:0 2px;
+    }
+    .ayah-number {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:1.55em; height:1.55em; margin:0 .18em; padding:0 .12em;
+      border:1.5px solid #c9a84c; border-radius:50%;
+      background:radial-gradient(circle,#fffdf7,#f3ead2);
+      color:#8a650d; font-size:.58em; font-weight:800; vertical-align:middle;
+      box-shadow:inset 0 0 0 2px rgba(201,168,76,.18);
+    }
+    .mushaf-footer { margin-top:22px; padding-top:10px; }
+    .mushaf-footer span {
+      display:inline-flex; min-width:44px; height:34px; align-items:center; justify-content:center;
+      border:1px solid #c9a84c; border-radius:50%; background:#fff8e8; padding:0 10px;
+    }
+    @media (max-width:380px) {
+      .tasbih-circle { width:min(72vw,238px); height:min(72vw,238px); }
+      .tasbih-count { font-size:3.9rem; }
+      .goal-actions { align-items:flex-start; flex-direction:column; }
+      .mushaf-frame { padding-inline:13px; }
+      .quran-text { font-size:calc(1.28rem * var(--quran-font-scale,1)); }
+    }
   </style>
 </head>
 <body>
@@ -732,7 +919,9 @@
 
   <div class="app">
     <header>
-      <button class="header-settings" onclick="switchTab('tab-settings', null)" aria-label="الإعدادات">⚙️</button>
+      <button class="header-settings" onclick="switchTab('tab-settings', null)" aria-label="الإعدادات">⚙</button>
+      <button class="header-bell" onclick="switchTab('tab-settings', null)" aria-label="الإشعارات">🔔</button>
+      <div class="header-ornament" aria-hidden="true">✦</div>
       <h1>ذِكر</h1>
       <p>ألا بذكر الله تطمئن القلوب</p>
     </header>
@@ -740,52 +929,60 @@
     <!-- تبويب 1: السبحة والاستغفار -->
     <section id="tab-tasbih" class="tab-content active">
       <div class="card tip-card">
-        <h3 style="color: var(--accent);">🌿 نصيحة اليوم</h3>
-        <div id="dailyTipText" class="tip-text">جاري تحميل نصيحة اليوم...</div>
-        <div id="dailyTipSource" class="tip-source"></div>
-      </div>
-      <div class="stats-row">
-        <div class="stat-box">
-          <span>مجموع اليوم</span>
-          <strong id="todayTotal">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>الهدف الحالي</span>
-          <strong id="goalDisplay">100</strong>
+        <div class="tip-icon" aria-hidden="true">💡</div>
+        <div class="tip-copy">
+          <h3>نصيحة اليوم</h3>
+          <div id="dailyTipText" class="tip-text">جاري تحميل نصيحة اليوم...</div>
+          <div id="dailyTipSource" class="tip-source"></div>
         </div>
       </div>
 
-      <div class="card">
-        <label class="small-label" style="margin-top:0;">اختر الذكر:</label>
+      <div class="tasbih-stage">
+        <div class="stat-pill stat-pill-total"><span>المجموع:</span> <strong id="todayTotal">0</strong></div>
+        <div class="stat-pill stat-pill-goal"><span>الهدف:</span> <strong id="goalDisplay">100</strong></div>
+        <div class="tasbih-circle" onclick="incrementTasbih()" role="button" aria-label="اضغط للتسبيح">
+          <div id="dhikrText" class="dhikr-display">أستغفر الله العظيم وأتوب إليه</div>
+          <div class="tasbih-divider" aria-hidden="true">◆</div>
+          <div id="currentCount" class="tasbih-count">0</div>
+          <div class="tasbih-hint">من التسبيح</div>
+          <button class="tasbih-plus" onclick="event.stopPropagation(); incrementTasbih();" aria-label="زيادة العداد">+</button>
+          <button class="tasbih-reset" onclick="event.stopPropagation(); resetCurrent();" aria-label="تصفير العداد">↻</button>
+        </div>
+      </div>
+
+      <div class="card goal-card">
+        <div class="goal-head">
+          <div class="goal-title"><span class="goal-icon">◎</span> هدف اليوم</div>
+          <div id="goalProgressText" class="goal-progress-text">0 / 100</div>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div class="goal-actions">
+          <span>استمر، أنت قريب من إكمال هدفك</span>
+          <div>
+            <button class="goal-change" onclick="cycleGoal()">تغيير الهدف</button>
+            <button class="goal-reset" onclick="resetCurrent()">تصفير</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="dhikr-picker">
+        <summary>اختيار الذكر</summary>
+        <label class="small-label" for="dhikrSelect">اختر الذكر:</label>
         <select id="dhikrSelect" onchange="changeDhikr()">
           <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
           <option value="اللهم صلِّ وسلم على نبينا محمد ﷺ">اللهم صلِّ وسلم على نبينا محمد ﷺ</option>
           <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده، سبحان الله العظيم</option>
           <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
         </select>
-
-        <div id="dhikrText" class="dhikr-display">أستغفر الله العظيم وأتوب إليه</div>
-
-        <div class="tasbih-circle" onclick="incrementTasbih()">
-          <div id="currentCount" class="tasbih-count">0</div>
-          <div class="tasbih-hint">اضغط هنا للتسبيح</div>
-        </div>
-
-        <div class="progress-bar-bg">
-          <div id="progressFill" class="progress-bar-fill"></div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" onclick="resetCurrent()">تصفير العداد</button>
-          <button class="btn-primary" onclick="cycleGoal()">تغيير الهدف</button>
-        </div>
-      </div>
+      </details>
 
       <div class="quick-grid">
-        <button class="quick-btn" onclick="switchTab('tab-adhkar', document.querySelectorAll('.nav-btn')[1])"><span>☀️</span><span>الأذكار</span></button>
-        <button class="quick-btn" onclick="switchTab('tab-prayer', document.querySelectorAll('.nav-btn')[2])"><span>🕌</span><span>الصلاة</span></button>
-        <button class="quick-btn" onclick="switchTab('tab-qibla', document.querySelectorAll('.nav-btn')[3]); renderQibla();"><span>🧭</span><span>القبلة</span></button>
-        <button class="quick-btn" onclick="switchTab('tab-wird', document.querySelectorAll('.nav-btn')[4])"><span>📖</span><span>المصحف</span></button>
+        <button class="quick-btn" onclick="switchTab('tab-adhkar', document.querySelectorAll('.nav-btn')[1])"><span class="quick-icon quick-adhkar">📿</span><span>الأذكار</span></button>
+        <button class="quick-btn" onclick="switchTab('tab-prayer', document.querySelectorAll('.nav-btn')[2])"><span class="quick-icon">☪</span><span>الصلاة</span></button>
+        <button class="quick-btn" onclick="switchTab('tab-qibla', document.querySelectorAll('.nav-btn')[3]); renderQibla();"><span class="quick-icon">🕋</span><span>القبلة</span></button>
+        <button class="quick-btn" onclick="switchTab('tab-wird', document.querySelectorAll('.nav-btn')[4])"><span class="quick-icon">📖</span><span>المصحف</span></button>
       </div>
     </section>
 
@@ -844,14 +1041,20 @@
 
     <!-- تبويب 4: الورد والتذكير -->
     <section id="tab-wird" class="tab-content">
-      <div class="card" style="padding:14px;">
-        <h3 style="color: var(--accent); margin:0; text-align:center;">📖 المصحف الكريم</h3>
-        <div id="quranPosition" class="mushaf-position">الصفحة 1 من 604</div>
+      <div class="mushaf-screen-head">
+        <div id="quranPosition" class="mushaf-position">
+          <div id="quranSurahTitle" class="mushaf-surah-title">سورة الفاتحة</div>
+          <div class="mushaf-title-rule"><span>◆</span></div>
+          <div id="quranPageLabel" class="mushaf-page-label">الصفحة ١ من ٦٠٤</div>
+        </div>
         <div class="mushaf-nav-row">
-          <button class="btn-primary" onclick="stepQuran(1)">الصفحة التالية ⏭️</button>
-          <button class="btn-secondary" onclick="stepQuran(-1)">⏮️ السابقة</button>
-          <button class="btn-secondary" style="flex:0 0 52px;" onclick="changeQuranFont(0.1)" aria-label="تكبير خط المصحف">A+</button>
-          <button class="btn-secondary" style="flex:0 0 52px;" onclick="changeQuranFont(-0.1)" aria-label="تصغير خط المصحف">A-</button>
+          <button class="mushaf-nav-btn" onclick="stepQuran(-1)">‹ الصفحة السابقة</button>
+          <div class="mushaf-font-controls" aria-label="حجم خط المصحف">
+            <button onclick="changeQuranFont(0.1)" aria-label="تكبير خط المصحف">Aa<sup>+</sup></button>
+            <button onclick="changeQuranFont(-0.1)" aria-label="تصغير خط المصحف">Aa<sup>−</sup></button>
+            <small>تكبير الخط</small>
+          </div>
+          <button class="mushaf-nav-btn" onclick="stepQuran(1)">الصفحة التالية ›</button>
         </div>
       </div>
 
@@ -1224,6 +1427,8 @@
       document.getElementById("currentCount").textContent = state.currentCount;
       document.getElementById("todayTotal").textContent = state.todayTotal;
       document.getElementById("goalDisplay").textContent = state.goal;
+      const goalProgressText = document.getElementById("goalProgressText");
+      if (goalProgressText) goalProgressText.textContent = state.currentCount + " / " + state.goal;
       const pct = Math.min(100, (state.currentCount / state.goal) * 100);
       document.getElementById("progressFill").style.width = pct + "%";
 
@@ -1619,6 +1824,11 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
     quranState.surah = Math.min(114, Math.max(1, parseInt(quranState.surah, 10) || 1));
     quranState.fontScale = Math.min(1.6, Math.max(0.8, parseFloat(quranState.fontScale) || 1));
     quranState.reciter = Math.min(RECITERS.length - 1, Math.max(0, parseInt(quranState.reciter, 10) || 0));
+    if (!safeGet("dhikr_quran_font_v3", false)) {
+      quranState.fontScale = 0.95;
+      safeSet("dhikr_quran_font_v3", true);
+      safeSet("dhikr_quran_state", quranState);
+    }
     if (!safeGet("dhikr_quran_page_ui_v2", false)) {
       quranState.mode = "page";
       quranState.value = 1;
@@ -1718,6 +1928,13 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
     function quranModeLabel() {
       return `سورة ${SURAH_NAMES[quranState.surah - 1]} • الصفحة ${quranState.value} من 604`;
     }
+    function updateQuranPositionLabel() {
+      const arabicNumber = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+      const title = document.getElementById("quranSurahTitle");
+      const label = document.getElementById("quranPageLabel");
+      if (title) title.textContent = "سورة " + SURAH_NAMES[quranState.surah - 1];
+      if (label) label.textContent = "الصفحة " + arabicNumber(quranState.value) + " من " + arabicNumber(604);
+    }
     async function openQuran(mode, rawValue) {
       const max = mode === "surah" ? 114 : mode === "juz" ? 30 : 604;
       const requested = Math.min(max, Math.max(1, parseInt(rawValue, 10) || 1));
@@ -1737,7 +1954,7 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
       quranState.value = value;
       saveQuranState();
       syncQuranControls();
-      document.getElementById("quranPosition").textContent = quranModeLabel();
+      updateQuranPositionLabel();
       setQuranStatus("جاري فتح المصحف...");
       try {
         const result = await fetchQuranData(mode, value);
@@ -1746,6 +1963,7 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
         quranState.surah = ayahs[0].surahNumber;
         saveQuranState();
         syncQuranControls();
+        updateQuranPositionLabel();
         renderQuranAyahs(ayahs);
         setQuranStatus(result.fromCache
           ? "✅ القراءة تعمل بدون نت. الصوت بالنت، أو احفظ صوت السورة لسماعها بدون نت."
@@ -1762,7 +1980,7 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
       const juz = ayahs[0].juz || "";
       const surahNames = [...new Set(ayahs.map(a => SURAH_NAMES[a.surahNumber - 1]))].join(" • ");
       const arabicNumber = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-      let html = `<div class="mushaf-topbar"><span>سورة ${surahNames}</span><span>الجزء ${arabicNumber(juz)}</span></div>`;
+      let html = `<div class="mushaf-frame"><span class="mushaf-corner corner-tr">❧</span><span class="mushaf-corner corner-tl">❧</span><span class="mushaf-corner corner-br">❧</span><span class="mushaf-corner corner-bl">❧</span><div class="mushaf-topbar"><span>سورة ${surahNames}</span><span>الجزء ${arabicNumber(juz)}</span></div><div class="mushaf-ornament">─ ✦ ─</div>`;
       let lastSurah = null;
       ayahs.forEach(a => {
         if (a.surahNumber !== lastSurah) {
@@ -1779,9 +1997,9 @@ const QURAN_OFFLINE = [{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","
           text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
         }
         const safeText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        html += `<span class="ayah" data-ayah-number="${a.number}" onclick="playAyah(${a.number}, this)">${safeText}<span class="ayah-number">﴿${arabicNumber(a.numberInSurah)}﴾</span></span> `;
+        html += `<span class="ayah" data-ayah-number="${a.number}" onclick="playAyah(${a.number}, this)">${safeText}<span class="ayah-number">${arabicNumber(a.numberInSurah)}</span></span> `;
       });
-      html += `<div class="mushaf-footer">${arabicNumber(page)}</div>`;
+      html += `<div class="mushaf-footer"><span>${arabicNumber(page)}</span></div></div>`;
       reader.innerHTML = `<div class="quran-text">${html}</div>`;
     }
     function stepQuran(delta) {
