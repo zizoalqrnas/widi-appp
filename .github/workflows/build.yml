@@ -1,52 +1,73 @@
-name: Build Wirdi APK
+name: Build Dhikr APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout files
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 20
 
-      - name: Setup Java 21
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: 17
 
-      - name: Install Android 36 SDK Platform
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Set app name and notification permissions
         run: |
-          SDKMANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name "sdkmanager" | head -n 1)
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">ذِكر</string>|' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">ذِكر</string>|' android/app/src/main/res/values/strings.xml
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          perms = [
+              'android.permission.POST_NOTIFICATIONS',
+              'android.permission.SCHEDULE_EXACT_ALARM',
+              'android.permission.RECEIVE_BOOT_COMPLETED',
+          ]
+          insert = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in perms if x not in s)
+          if insert:
+              s = s.replace('</manifest>', insert + '</manifest>')
+              p.write_text(s)
+          PY
 
-      - name: Initialize Capacitor and Add Android
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Verify local notifications plugin
         run: |
-          npm init -y
-          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
-          npx cap init "Wirdi" "com.wirdi.app" --web-dir=www
-          npx cap add android
-          npx cap sync android
-          sed -i 's/>Wirdi</>وِردي</g' android/app/src/main/res/values/strings.xml
+          npm ls @capacitor/local-notifications
+          grep -R "local-notifications" android/capacitor.settings.gradle android/app/capacitor.build.gradle
+          grep -q "android.permission.POST_NOTIFICATIONS" android/app/src/main/AndroidManifest.xml
+          grep -q "android.permission.SCHEDULE_EXACT_ALARM" android/app/src/main/AndroidManifest.xml
+          grep -q "android.permission.RECEIVE_BOOT_COMPLETED" android/app/src/main/AndroidManifest.xml
+          grep -q "ذِكر" android/app/src/main/res/values/strings.xml
 
-      - name: Build Debug APK
+      - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
-          name: wirdi-app-apk
+          name: dhikr-app-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
