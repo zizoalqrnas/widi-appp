@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ذِكر - الأذكار ومواقيت الصلاة</title>
+  <style>
+    :root {
+      --bg: #0b1d1c;
+      --card: #122b29;
+      --card-light: #183735;
+      --accent: #d4af37;
+      --primary: #2bb673;
+      --text: #f4f7f6;
+      --muted: #9eb5b2;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 88px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 14px;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: var(--card-light);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-box strong {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-top: 6px;
+      outline: none;
+    }
+
+    .dhikr-display {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 12px 6px;
+      line-height: 1.6;
+    }
+
+    .tasbih-circle {
+      width: 190px;
+      height: 190px;
+      margin: 10px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #1f4d49, #0e2624);
+      border: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease;
+    }
+
+    .tasbih-circle:active {
+      transform: scale(0.95);
+    }
+
+    .tasbih-count {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .tasbih-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 9px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* أزرار التبديل صباح/مساء */
+    .segment-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #0b1d1c;
+    }
+
+    /* بطاقة الذكر */
+    .adhkar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, opacity 0.2s;
+    }
+
+    .adhkar-card:active {
+      transform: scale(0.98);
+    }
+
+    .adhkar-card.done {
+      opacity: 0.55;
+      border-color: var(--primary);
+    }
+
+    .adhkar-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .adhkar-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      background: var(--card-light);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: bold;
+      border: 1px solid var(--border);
+    }
+
+    .adhkar-card.done .count-pill {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* مواقيت الصلاة */
+    .next-prayer-box {
+      background: linear-gradient(135deg, #163a37, #0e2422);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .next-prayer-box small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .next-prayer-box h2 {
+      color: var(--accent);
+      font-size: 1.5rem;
+      margin: 4px 0;
+    }
+
+    .countdown-text {
+      font-size: 1.25rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--card-light);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .prayer-row.next-highlight {
+      border: 1px solid var(--accent);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .prayer-time {
+      font-weight: bold;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #0b1d1c;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 100;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f2422;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 0 11px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+    }
+
+    label.small-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 8px;
+    }
+
+    .splash {
+      position: fixed; inset: 0; z-index: 200;
+      background: radial-gradient(circle at top, #183735, #0b1d1c 70%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; transition: opacity 0.45s ease;
+    }
+    .splash.hide { opacity: 0; pointer-events: none; }
+    .splash .splash-icon { font-size: 3.2rem; margin-bottom: 10px; }
+    .splash h1 { color: var(--accent); font-size: 2.4rem; margin-bottom: 6px; }
+    .splash p { color: var(--muted); margin-bottom: 22px; }
+    .splash .developer { color: var(--text); font-size: 0.9rem; direction: ltr; }
+    .splash .developer strong { color: var(--accent); }
+    .tip-card { border-color: var(--accent); }
+    .tip-text { font-size: 1.02rem; line-height: 1.8; margin: 6px 0 8px; }
+    .tip-source { color: var(--accent); font-size: 0.82rem; }
+    .compass-wrap { text-align: center; padding: 8px 0 4px; }
+    .compass {
+      width: 230px; height: 230px; margin: 12px auto; border-radius: 50%;
+      border: 3px solid var(--accent); background: radial-gradient(circle at top, #1f4d49, #0e2624);
+      position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .compass .north { position:absolute; top:10px; left:50%; transform:translateX(-50%); color:#fff; font-weight:bold; }
+    .qibla-arrow {
+      position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center;
+      transition: transform 0.15s linear;
+    }
+    .qibla-arrow span { font-size: 2.5rem; margin-top: 34px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
+    .compass-center {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:54px; height:54px; border-radius:50%; background:var(--card-light);
+      border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.45rem;
+    }
+    .developer-line { text-align:center; color:var(--muted); font-size:0.78rem; direction:ltr; padding:2px 0 10px; }
+    .developer-line strong { color:var(--accent); }
+
+    html[data-theme="light"] {
+      --bg: #f4f1e8;
+      --card: #ffffff;
+      --card-light: #eef5f1;
+      --accent: #9a7b12;
+      --primary: #1f8a57;
+      --text: #17312e;
+      --muted: #60756f;
+      --border: rgba(154, 123, 18, 0.28);
+    }
+    html[data-theme="light"] body { background: var(--bg); }
+    html[data-theme="light"] .bottom-nav { background: #ffffff; }
+    html[data-theme="light"] .splash { background: radial-gradient(circle at top, #ffffff, #f4f1e8 72%); }
+    html[data-theme="light"] .tasbih-circle,
+    html[data-theme="light"] .compass { background: radial-gradient(circle at top, #ffffff, #e7f0eb); }
+    html[data-theme="light"] .next-prayer-box { background: linear-gradient(135deg, #ffffff, #eef5f1); }
+    html[data-theme="light"] .countdown-text { color: var(--text); }
+    html[data-theme="light"] .compass .north { color: var(--text); }
+    .app { font-size: calc(16px * var(--font-scale, 1)); }
+    .settings-row {
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 0; border-bottom:1px solid rgba(128,128,128,0.16);
+    }
+    .settings-row:last-child { border-bottom:none; }
+    .settings-row small { display:block; color:var(--muted); line-height:1.5; margin-top:3px; }
+    .switch { position:relative; width:52px; height:30px; flex:0 0 52px; }
+    .switch input { opacity:0; width:0; height:0; }
+    .switch span {
+      position:absolute; inset:0; border-radius:99px; background:#687b76; transition:0.2s; cursor:pointer;
+    }
+    .switch span:before {
+      content:""; position:absolute; width:24px; height:24px; border-radius:50%;
+      background:#fff; top:3px; inset-inline-start:3px; transition:0.2s;
+    }
+    .switch input:checked + span { background:var(--primary); }
+    .switch input:checked + span:before { transform:translateX(-22px); }
+    input[type="time"] {
+      width:100%; padding:11px; border-radius:10px; border:1px solid var(--border);
+      background:var(--bg); color:var(--text); font-size:0.95rem; margin-top:6px;
+    }
+    .header-settings {
+      position:absolute; top:12px; inset-inline-end:12px; background:var(--card);
+      color:var(--accent); border:1px solid var(--border); border-radius:50%;
+      width:42px; height:42px; font-size:1.15rem; padding:0;
+    }
+    header { position:relative; }
+  </style>
+</head>
+<body>
+
+  <div id="splash" class="splash" onclick="hideSplash()">
+    <div class="splash-icon">🕋</div>
+    <h1>ذِكر</h1>
+    <p>الأذكار ومواقيت الصلاة والقبلة</p>
+    <div class="developer">Developed by <strong>zidanealqrnas</strong></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <header>
+      <button class="header-settings" onclick="switchTab('tab-settings', null)" aria-label="الإعدادات">⚙️</button>
+      <h1>ذِكر</h1>
+      <p>ألا بذكر الله تطمئن القلوب</p>
+    </header>
+
+    <!-- تبويب 1: السبحة والاستغفار -->
+    <section id="tab-tasbih" class="tab-content active">
+      <div class="card tip-card">
+        <h3 style="color: var(--accent);">🌿 نصيحة اليوم</h3>
+        <div id="dailyTipText" class="tip-text">جاري تحميل نصيحة اليوم...</div>
+        <div id="dailyTipSource" class="tip-source"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span>مجموع اليوم</span>
+          <strong id="todayTotal">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>الهدف الحالي</span>
+          <strong id="goalDisplay">100</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="small-label" style="margin-top:0;">اختر الذكر:</label>
+        <select id="dhikrSelect" onchange="changeDhikr()">
+          <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+          <option value="اللهم صلِّ وسلم على نبينا محمد ﷺ">اللهم صلِّ وسلم على نبينا محمد ﷺ</option>
+          <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده، سبحان الله العظيم</option>
+          <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+        </select>
+
+        <div id="dhikrText" class="dhikr-display">أستغفر الله العظيم وأتوب إليه</div>
+
+        <div class="tasbih-circle" onclick="incrementTasbih()">
+          <div id="currentCount" class="tasbih-count">0</div>
+          <div class="tasbih-hint">اضغط هنا للتسبيح</div>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="resetCurrent()">تصفير العداد</button>
+          <button class="btn-primary" onclick="cycleGoal()">تغيير الهدف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويب 2: أذكار الصباح والمساء -->
+    <section id="tab-adhkar" class="tab-content">
+      <div class="segment-row">
+        <button id="btnMorning" class="seg-btn active" onclick="setAdhkarMode('morning')">☀️ أذكار الصباح</button>
+        <button id="btnEvening" class="seg-btn" onclick="setAdhkarMode('evening')">🌙 أذكار المساء</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:0.82rem; color:var(--muted);">اضغط على الذكر للعدّ</span>
+        <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="resetAdhkar()">إعادة ضبط</button>
+      </div>
+      <div id="adhkarContainer"></div>
+      <p style="font-size:0.76rem; color:var(--muted); line-height:1.6; text-align:center; padding:4px 8px 10px;">الأذكار من القرآن الكريم وصحيح السنة، ومنها ما ورد في صحيح البخاري وصحيح مسلم وسنن أبي داود والترمذي.</p>
+    </section>
+
+    <!-- تبويب 3: مواقيت الصلاة -->
+    <section id="tab-prayer" class="tab-content">
+      <div class="next-prayer-box">
+        <small id="hijriDate">مواقيت الصلاة</small>
+        <h2 id="nextPrayerName">جاري التحميل...</h2>
+        <div id="prayerCountdown" class="countdown-text">--:--:--</div>
+      </div>
+
+      <div class="card">
+        <label class="small-label" style="margin-top:0;">اختر المدينة:</label>
+        <select id="citySelect" onchange="fetchPrayerTimes()"></select>
+        <div id="prayerStatus" style="font-size:0.78rem; color:var(--muted); margin-top:6px;"></div>
+        <div id="prayerMethodText" style="font-size:0.76rem; color:var(--muted); margin-top:4px;">طريقة الحساب تتغير بحسب الدولة، والعصر على مذهب الجمهور.</div>
+      </div>
+
+      <div class="card" id="prayerList"></div>
+    </section>
+
+    <!-- تبويب القبلة -->
+    <section id="tab-qibla" class="tab-content">
+      <div class="card compass-wrap">
+        <h3 style="color: var(--accent); margin-bottom: 4px;">🧭 اتجاه القبلة</h3>
+        <p id="qiblaCityText" style="color:var(--muted); font-size:0.85rem;">من المدينة المختارة في تبويب الصلاة</p>
+        <div class="compass">
+          <div class="north">شمال</div>
+          <div id="qiblaArrow" class="qibla-arrow"><span>⬆️</span></div>
+          <div class="compass-center">🕋</div>
+        </div>
+        <div id="qiblaBearing" style="font-size:1.25rem; font-weight:bold; color:var(--accent);">--°</div>
+        <p id="qiblaStatus" style="color:var(--muted); font-size:0.84rem; line-height:1.6; margin-top:6px;">
+          اضغط تفعيل البوصلة، وحرّك الجوال على شكل رقم 8 للمعايرة، وابتعد عن الحديد والمغناطيس.
+        </p>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="enableCompass()">تفعيل البوصلة</button>
+        </div>
+      </div>
+      <div class="developer-line">Developed by <strong>zidanealqrnas</strong></div>
+    </section>
+
+    <!-- تبويب 4: الورد والتذكير -->
+    <section id="tab-wird" class="tab-content">
+      <div class="card">
+        <h3 style="color: var(--accent); margin-bottom: 8px;">📖 ورد القرآن الكريم</h3>
+        <label class="small-label" style="margin-top:0;">أين وصلت في قراءتك؟ (السورة / الصفحة):</label>
+        <input type="text" id="quranPlace" placeholder="مثال: سورة البقرة - صفحة 15" oninput="saveQuranPlace()" />
+        <div class="btn-row">
+          <button id="quranDoneBtn" class="btn-primary" onclick="toggleQuranDone()">تسجيل إتمام ورد اليوم</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent); margin-bottom: 8px;">🔔 التذكير الدوري السريع</h3>
+        <p style="font-size: 0.83rem; color: var(--muted); line-height: 1.5;">
+          ينبهك صوتياً وبالاهتزاز بالاستغفار والصلاة على النبي ﷺ أثناء بقاء التطبيق مفتوحاً.
+        </p>
+        <label class="small-label">تكرار التذكير:</label>
+        <select id="reminderMinutes">
+          <option value="1">كل 1 دقيقة (للتجربة الآن)</option>
+          <option value="5">كل 5 دقائق</option>
+          <option value="15" selected>كل 15 دقيقة</option>
+          <option value="30">كل 30 دقيقة</option>
+        </select>
+        <div class="btn-row">
+          <button id="reminderToggleBtn" class="btn-primary" onclick="toggleReminder()">تفعيل التذكير الآن</button>
+        </div>
+        <p id="reminderStatus" style="margin-top: 8px; font-size: 0.82rem; color: var(--accent);"></p>
+      </div>
+      <div class="developer-line">Developed by <strong>zidanealqrnas</strong></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="tab-settings" class="tab-content">
+      <div class="card">
+        <h3 style="color: var(--accent); margin-bottom: 8px;">🎨 شكل التطبيق</h3>
+        <label class="small-label" style="margin-top:0;">المظهر:</label>
+        <select id="themeSelect" onchange="saveSettingsFromUI()">
+          <option value="auto">تلقائي حسب الجوال</option>
+          <option value="dark">ليلي</option>
+          <option value="light">نهاري</option>
+        </select>
+        <label class="small-label">حجم الخط:</label>
+        <select id="fontSizeSelect" onchange="saveSettingsFromUI()">
+          <option value="0.92">صغير</option>
+          <option value="1">عادي</option>
+          <option value="1.12">كبير</option>
+          <option value="1.25">كبير جداً</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent); margin-bottom: 4px;">🔔 الإشعارات</h3>
+        <p style="font-size:0.83rem; color:var(--muted); line-height:1.6;">
+          الإشعارات المجدولة تشتغل حتى لو أغلقت التطبيق، بعد تثبيت إضافة الإشعارات المحلية في مشروع أندرويد والسماح بالإشعارات.
+        </p>
+        <div class="settings-row">
+          <div><strong>إشعارات مواقيت الصلاة</strong><small>تنبيه عند دخول وقت كل صلاة للمدينة المختارة.</small></div>
+          <label class="switch"><input id="prayerNotificationsToggle" type="checkbox" onchange="saveSettingsFromUI()"><span></span></label>
+        </div>
+        <div class="settings-row">
+          <div><strong>نصيحة اليوم</strong><small>إشعار يومي بالنصيحة ومصدرها.</small></div>
+          <label class="switch"><input id="tipNotificationsToggle" type="checkbox" onchange="saveSettingsFromUI()"><span></span></label>
+        </div>
+        <label class="small-label">وقت إشعار نصيحة اليوم:</label>
+        <input id="tipNotificationTime" type="time" value="07:00" onchange="saveSettingsFromUI()">
+        <div class="settings-row">
+          <div><strong>تذكير بالذكر</strong><small>استغفار وصلاة على النبي ﷺ حتى والتطبيق مغلق.</small></div>
+          <label class="switch"><input id="dhikrNotificationsToggle" type="checkbox" onchange="saveSettingsFromUI()"><span></span></label>
+        </div>
+        <label class="small-label">تكرار تذكير الذكر:</label>
+        <select id="dhikrNotificationMinutes" onchange="saveSettingsFromUI()">
+          <option value="15">كل 15 دقيقة</option>
+          <option value="30">كل 30 دقيقة</option>
+          <option value="60">كل ساعة</option>
+          <option value="120">كل ساعتين</option>
+        </select>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="applyNotificationSettings(true)">تفعيل وجدولة الإشعارات</button>
+          <button class="btn-secondary" onclick="testNotification()">تجربة إشعار</button>
+        </div>
+        <p id="notificationStatus" style="margin-top:8px; font-size:0.82rem; color:var(--accent); line-height:1.6;"></p>
+      </div>
+      <div class="developer-line">Developed by <strong>zidanealqrnas</strong></div>
+    </section>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('tab-tasbih', this)">
+      <span class="nav-icon">📿</span>
+      <span>السبحة</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-adhkar', this)">
+      <span class="nav-icon">☀️</span>
+      <span>الأذكار</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-prayer', this)">
+      <span class="nav-icon">🕌</span>
+      <span>الصلاة</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-qibla', this); renderQibla();">
+      <span class="nav-icon">🧭</span>
+      <span>القبلة</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab-wird', this)">
+      <span class="nav-icon">📖</span>
+      <span>الورد</span>
+    </button>
+  </nav>
+
+  <script>
+    function safeGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function safeSet(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+
+    // جميع الدول العربية: مدينة رئيسية لكل دولة، مع مدن إضافية لليمن والسعودية والإمارات وفلسطين
+    // value = City|Country|AlAdhanMethod
+    const PLACES = [
+      ["اليمن", [
+        ["Sanaa|Yemen|4", "صنعاء - اليمن", 15.3694, 44.1910, "جامعة أم القرى"],
+        ["Aden|Yemen|4", "عدن - اليمن", 12.7855, 45.0187, "جامعة أم القرى"],
+        ["Taiz|Yemen|4", "تعز - اليمن", 13.5795, 44.0209, "جامعة أم القرى"],
+        ["Al Hudaydah|Yemen|4", "الحديدة - اليمن", 14.7978, 42.9545, "جامعة أم القرى"],
+        ["Ibb|Yemen|4", "إب - اليمن", 13.9667, 44.1833, "جامعة أم القرى"],
+        ["Mukalla|Yemen|4", "المكلا - اليمن", 14.5425, 49.1243, "جامعة أم القرى"],
+        ["Dhamar|Yemen|4", "ذمار - اليمن", 14.5429, 44.4050, "جامعة أم القرى"]
+      ]],
+      ["الخليج والجزيرة العربية", [
+        ["Mecca|Saudi Arabia|4", "مكة المكرمة - السعودية", 21.4225, 39.8262, "جامعة أم القرى"],
+        ["Medina|Saudi Arabia|4", "المدينة المنورة - السعودية", 24.4672, 39.6111, "جامعة أم القرى"],
+        ["Riyadh|Saudi Arabia|4", "الرياض - السعودية", 24.7136, 46.6753, "جامعة أم القرى"],
+        ["Jeddah|Saudi Arabia|4", "جدة - السعودية", 21.4858, 39.1925, "جامعة أم القرى"],
+        ["Dammam|Saudi Arabia|4", "الدمام - السعودية", 26.4207, 50.0888, "جامعة أم القرى"],
+        ["Abu Dhabi|United Arab Emirates|8", "أبوظبي - الإمارات", 24.4539, 54.3773, "منطقة الخليج"],
+        ["Dubai|United Arab Emirates|16", "دبي - الإمارات", 25.2048, 55.2708, "دبي"],
+        ["Sharjah|United Arab Emirates|8", "الشارقة - الإمارات", 25.3463, 55.4209, "منطقة الخليج"],
+        ["Doha|Qatar|10", "الدوحة - قطر", 25.2854, 51.5310, "قطر"],
+        ["Kuwait City|Kuwait|9", "مدينة الكويت - الكويت", 29.3759, 47.9774, "الكويت"],
+        ["Manama|Bahrain|8", "المنامة - البحرين", 26.2285, 50.5860, "منطقة الخليج"],
+        ["Muscat|Oman|8", "مسقط - عُمان", 23.5880, 58.3829, "منطقة الخليج"]
+      ]],
+      ["الشام والعراق", [
+        ["Amman|Jordan|23", "عمّان - الأردن", 31.9454, 35.9284, "وزارة الأوقاف الأردنية"],
+        ["Jerusalem|Palestine|3", "القدس - فلسطين", 31.7683, 35.2137, "رابطة العالم الإسلامي"],
+        ["Gaza|Palestine|3", "غزة - فلسطين", 31.5017, 34.4668, "رابطة العالم الإسلامي"],
+        ["Ramallah|Palestine|3", "رام الله - فلسطين", 31.9038, 35.2034, "رابطة العالم الإسلامي"],
+        ["Beirut|Lebanon|3", "بيروت - لبنان", 33.8938, 35.5016, "رابطة العالم الإسلامي"],
+        ["Damascus|Syria|3", "دمشق - سوريا", 33.5138, 36.2765, "رابطة العالم الإسلامي"],
+        ["Baghdad|Iraq|3", "بغداد - العراق", 33.3152, 44.3661, "رابطة العالم الإسلامي"]
+      ]],
+      ["شمال أفريقيا", [
+        ["Cairo|Egypt|5", "القاهرة - مصر", 30.0444, 31.2357, "الهيئة المصرية العامة للمساحة"],
+        ["Alexandria|Egypt|5", "الإسكندرية - مصر", 31.2001, 29.9187, "الهيئة المصرية العامة للمساحة"],
+        ["Tripoli|Libya|5", "طرابلس - ليبيا", 32.8966, 13.1930, "الهيئة المصرية العامة للمساحة"],
+        ["Benghazi|Libya|5", "بنغازي - ليبيا", 32.1167, 20.0667, "الهيئة المصرية العامة للمساحة"],
+        ["Tunis|Tunisia|18", "تونس - تونس", 36.8065, 10.1815, "تونس"],
+        ["Algiers|Algeria|19", "الجزائر - الجزائر", 36.7538, 3.0588, "الجزائر"],
+        ["Rabat|Morocco|21", "الرباط - المغرب", 34.0209, -6.8416, "المغرب"],
+        ["Casablanca|Morocco|21", "الدار البيضاء - المغرب", 33.5731, -7.5898, "المغرب"],
+        ["Nouakchott|Mauritania|3", "نواكشوط - موريتانيا", 18.0735, -15.9582, "رابطة العالم الإسلامي"]
+      ]],
+      ["شرق أفريقيا العربية", [
+        ["Khartoum|Sudan|5", "الخرطوم - السودان", 15.5007, 32.5599, "الهيئة المصرية العامة للمساحة"],
+        ["Mogadishu|Somalia|3", "مقديشو - الصومال", 2.0469, 45.3182, "رابطة العالم الإسلامي"],
+        ["Djibouti City|Djibouti|3", "مدينة جيبوتي - جيبوتي", 11.5721, 43.1456, "رابطة العالم الإسلامي"],
+        ["Moroni|Comoros|3", "موروني - جزر القمر", -11.7172, 43.2473, "رابطة العالم الإسلامي"]
+      ]]
+    ];
+    const PLACE_BY_VALUE = {};
+    PLACES.forEach(group => group[1].forEach(place => { PLACE_BY_VALUE[place[0]] = place; }));
+    function populateCitySelect() {
+      const select = document.getElementById("citySelect");
+      select.innerHTML = "";
+      PLACES.forEach(group => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = group[0];
+        group[1].forEach(place => {
+          const option = document.createElement("option");
+          option.value = place[0];
+          option.textContent = place[1];
+          optgroup.appendChild(option);
+        });
+        select.appendChild(optgroup);
+      });
+    }
+
+    const todayKey = new Date().toDateString();
+    let state = safeGet("wirdi_v2_state", {
+      date: todayKey,
+      currentCount: 0,
+      todayTotal: 0,
+      goal: 100,
+      quranPlace: "",
+      quranDone: false,
+      city: "Sanaa|Yemen|4",
+      adhkarRem: {},
+      selectedDhikr: "أستغفر الله العظيم وأتوب إليه",
+      countsByDhikr: {},
+      settings: {
+        theme: "auto", fontScale: "1",
+        prayerNotifications: false, tipNotifications: false,
+        tipTime: "07:00", dhikrNotifications: false, dhikrMinutes: "30"
+      }
+    });
+    if (!state.countsByDhikr) state.countsByDhikr = {};
+    if (!state.selectedDhikr) state.selectedDhikr = "أستغفر الله العظيم وأتوب إليه";
+    if (state.countsByDhikr[state.selectedDhikr] === undefined) state.countsByDhikr[state.selectedDhikr] = state.currentCount || 0;
+    if (state.city && state.city.split("|").length === 2) state.city = state.city + "|4";
+    if (!PLACE_BY_VALUE[state.city]) state.city = "Sanaa|Yemen|4";
+    if (!state.settings) state.settings = { theme: "auto", fontScale: "1", prayerNotifications: false, tipNotifications: false, tipTime: "07:00", dhikrNotifications: false, dhikrMinutes: "30" };
+
+    if (state.date !== todayKey) {
+      state.date = todayKey;
+      state.todayTotal = 0;
+      state.currentCount = 0;
+      state.countsByDhikr = {};
+      state.quranDone = false;
+      state.adhkarRem = {};
+      safeSet("wirdi_v2_state", state);
+    }
+
+    // بيانات أذكار الصباح والمساء
+    const adhkarData = {
+      morning: [
+        { id: "m1", count: 1, text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ." },
+        { id: "m2", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ." },
+        { id: "m3", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ." },
+        { id: "m4", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ." },
+        { id: "m5", count: 1, text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ." },
+        { id: "m6", count: 1, text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ." },
+        { id: "m7", count: 1, text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ." },
+        { id: "m8", count: 3, text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ." },
+        { id: "m9", count: 3, text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا." },
+        { id: "m10", count: 7, text: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ." },
+        { id: "m11", count: 1, text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ." },
+        { id: "m12", count: 3, text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ." },
+        { id: "m13", count: 100, text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ." },
+        { id: "m14", count: 100, text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ." }
+      ],
+      evening: [
+        { id: "e1", count: 1, text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ." },
+        { id: "e2", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ." },
+        { id: "e3", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ." },
+        { id: "e4", count: 3, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ." },
+        { id: "e5", count: 1, text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ." },
+        { id: "e6", count: 1, text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ." },
+        { id: "e7", count: 1, text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ." },
+        { id: "e8", count: 3, text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ." },
+        { id: "e9", count: 3, text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا." },
+        { id: "e10", count: 7, text: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ." },
+        { id: "e11", count: 3, text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ." },
+        { id: "e12", count: 100, text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ." },
+        { id: "e13", count: 100, text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ." }
+      ]
+    };
+
+    let adhkarMode = "morning";
+
+    function setAdhkarMode(mode) {
+      adhkarMode = mode;
+      document.getElementById("btnMorning").classList.toggle("active", mode === "morning");
+      document.getElementById("btnEvening").classList.toggle("active", mode === "evening");
+      renderAdhkar();
+    }
+
+    function renderAdhkar() {
+      const container = document.getElementById("adhkarContainer");
+      container.innerHTML = "";
+      adhkarData[adhkarMode].forEach(item => {
+        const rem = state.adhkarRem[item.id] !== undefined ? state.adhkarRem[item.id] : item.count;
+        const done = rem === 0;
+        const div = document.createElement("div");
+        div.className = "adhkar-card" + (done ? " done" : "");
+        div.onclick = () => tapAdhkar(item.id, item.count);
+        div.innerHTML = `
+          <div class="adhkar-text">${item.text}</div>
+          <div class="adhkar-footer">
+            <span>التكرار المطلوب: ${item.count}</span>
+            <span class="count-pill">${done ? "✓ تم" : "المتبقي: " + rem}</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function tapAdhkar(id, origCount) {
+      const current = state.adhkarRem[id] !== undefined ? state.adhkarRem[id] : origCount;
+      if (current > 0) {
+        state.adhkarRem[id] = current - 1;
+        if (navigator.vibrate) navigator.vibrate(20);
+        if (state.adhkarRem[id] === 0) {
+          showToast("أحسنت! أتممت هذا الذكر 🌟");
+        }
+        safeSet("wirdi_v2_state", state);
+        renderAdhkar();
+      }
+    }
+
+    function resetAdhkar() {
+      adhkarData[adhkarMode].forEach(item => {
+        delete state.adhkarRem[item.id];
+      });
+      safeSet("wirdi_v2_state", state);
+      renderAdhkar();
+      showToast("تمت إعادة ضبط العدادات");
+    }
+
+    // السبحة والورد
+    function renderTasbihAndWird() {
+      state.currentCount = state.countsByDhikr[state.selectedDhikr] || 0;
+      document.getElementById("dhikrSelect").value = state.selectedDhikr;
+      document.getElementById("dhikrText").textContent = state.selectedDhikr;
+      document.getElementById("currentCount").textContent = state.currentCount;
+      document.getElementById("todayTotal").textContent = state.todayTotal;
+      document.getElementById("goalDisplay").textContent = state.goal;
+      const pct = Math.min(100, (state.currentCount / state.goal) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+
+      document.getElementById("quranPlace").value = state.quranPlace || "";
+      const qBtn = document.getElementById("quranDoneBtn");
+      if (state.quranDone) {
+        qBtn.textContent = "✅ تم إنجاز ورد القرآن اليوم";
+        qBtn.style.background = "#183735";
+      } else {
+        qBtn.textContent = "تسجيل إتمام ورد اليوم";
+        qBtn.style.background = "var(--primary)";
+      }
+      document.getElementById("citySelect").value = PLACE_BY_VALUE[state.city] ? state.city : "Sanaa|Yemen|4";
+    }
+
+    function incrementTasbih() {
+      state.currentCount = (state.countsByDhikr[state.selectedDhikr] || 0) + 1;
+      state.countsByDhikr[state.selectedDhikr] = state.currentCount;
+      state.todayTotal++;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (state.currentCount === state.goal) {
+        showToast("ما شاء الله! أتممت الهدف (" + state.goal + ") 🌟");
+        if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      }
+      safeSet("wirdi_v2_state", state);
+      renderTasbihAndWird();
+    }
+
+    function resetCurrent() {
+      state.currentCount = 0;
+      state.countsByDhikr[state.selectedDhikr] = 0;
+      safeSet("wirdi_v2_state", state);
+      renderTasbihAndWird();
+    }
+
+    function cycleGoal() {
+      const goals = [33, 100, 300, 1000];
+      state.goal = goals[(goals.indexOf(state.goal) + 1) % goals.length];
+      safeSet("wirdi_v2_state", state);
+      renderTasbihAndWird();
+    }
+
+    function changeDhikr() {
+      state.selectedDhikr = document.getElementById("dhikrSelect").value;
+      state.currentCount = state.countsByDhikr[state.selectedDhikr] || 0;
+      safeSet("wirdi_v2_state", state);
+      renderTasbihAndWird();
+    }
+
+    function saveQuranPlace() {
+      state.quranPlace = document.getElementById("quranPlace").value;
+      safeSet("wirdi_v2_state", state);
+    }
+
+    function toggleQuranDone() {
+      state.quranDone = !state.quranDone;
+      safeSet("wirdi_v2_state", state);
+      renderTasbihAndWird();
+      if (state.quranDone) showToast("تقبّل الله طاعتك 📖");
+    }
+
+    // مواقيت الصلاة
+    function localDateKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    }
+    function apiDate(date) {
+      return `${String(date.getDate()).padStart(2,"0")}-${String(date.getMonth()+1).padStart(2,"0")}-${date.getFullYear()}`;
+    }
+    function prayerCacheKey(cityVal, dateKey) { return `dhikr_prayer_${cityVal}_${dateKey}`; }
+    function readPrayerCache(cityVal, dateKey) {
+      const c = safeGet(prayerCacheKey(cityVal, dateKey), null);
+      return c && c.cityVal === cityVal && c.dateKey === dateKey ? c : null;
+    }
+    let cachedTimings = null;
+    let tomorrowTimings = null;
+    async function fetchOneDay(city, country, date, method = 4) {
+      const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}&school=0`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("prayer api " + res.status);
+      const json = await res.json();
+      if (json.code !== 200 || !json.data || !json.data.timings) throw new Error("prayer api data");
+      return json.data;
+    }
+    function clearPrayerTimes(message) {
+      document.getElementById("hijriDate").textContent = "مواقيت الصلاة";
+      document.getElementById("nextPrayerName").textContent = message;
+      document.getElementById("prayerCountdown").textContent = "--:--:--";
+      document.getElementById("prayerList").innerHTML = "";
+    }
+    async function fetchPrayerTimes() {
+      const val = document.getElementById("citySelect").value;
+      state.city = val;
+      safeSet("wirdi_v2_state", state);
+      if (typeof renderQibla === "function") renderQibla();
+      if (state.settings && state.settings.prayerNotifications && typeof applyNotificationSettings === "function") applyNotificationSettings(false);
+      const [city, country, methodText] = val.split("|");
+      const method = parseInt(methodText || "4", 10);
+      const statusEl = document.getElementById("prayerStatus");
+      const place = PLACE_BY_VALUE[val];
+      document.getElementById("prayerMethodText").textContent = "طريقة الحساب: " + (place ? place[4] : "جامعة أم القرى") + "، والعصر على مذهب الجمهور.";
+      const today = new Date();
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
+      const todayKeyLocal = localDateKey(today);
+      const tomorrowKeyLocal = localDateKey(tomorrow);
+      cachedTimings = readPrayerCache(val, todayKeyLocal);
+      tomorrowTimings = readPrayerCache(val, tomorrowKeyLocal);
+      if (cachedTimings) {
+        statusEl.textContent = "✅ مواقيت اليوم محفوظة وتعمل بدون إنترنت.";
+        renderPrayerTimes();
+        if (tomorrowTimings) return;
+      } else {
+        statusEl.textContent = "جاري جلب مواقيت اليوم...";
+        clearPrayerTimes("جاري التحميل...");
+      }
+      try {
+        const [todayData, tomorrowData] = await Promise.all([
+          cachedTimings ? Promise.resolve(null) : fetchOneDay(city, country, today, method),
+          tomorrowTimings ? Promise.resolve(null) : fetchOneDay(city, country, tomorrow, method)
+        ]);
+        if (todayData) {
+          cachedTimings = { cityVal: val, dateKey: todayKeyLocal, timings: todayData.timings, hijri: `${todayData.date.hijri.day} ${todayData.date.hijri.month.ar} ${todayData.date.hijri.year} هـ` };
+          safeSet(prayerCacheKey(val, todayKeyLocal), cachedTimings);
+        }
+        if (tomorrowData) {
+          tomorrowTimings = { cityVal: val, dateKey: tomorrowKeyLocal, timings: tomorrowData.timings, hijri: `${tomorrowData.date.hijri.day} ${tomorrowData.date.hijri.month.ar} ${tomorrowData.date.hijri.year} هـ` };
+          safeSet(prayerCacheKey(val, tomorrowKeyLocal), tomorrowTimings);
+        }
+        statusEl.textContent = "✅ مواقيت اليوم محدثة ومحفوظة للعمل بدون إنترنت.";
+        renderPrayerTimes();
+      } catch (e) {
+        if (cachedTimings && cachedTimings.cityVal === val && cachedTimings.dateKey === todayKeyLocal) {
+          statusEl.textContent = "⚠️ تعذر الاتصال بالإنترنت — يتم عرض مواقيت اليوم المحفوظة.";
+          renderPrayerTimes();
+        } else {
+          cachedTimings = null;
+          statusEl.textContent = "⚠️ لا توجد مواقيت محفوظة لهذه المدينة اليوم. اتصل بالإنترنت مرة واحدة لتحديثها.";
+          clearPrayerTimes("يلزم تحديث المواقيت");
+        }
+      }
+    }
+    function cleanTime(t) { return t ? t.split(" ")[0] : "00:00"; }
+    function format12(hhmm) {
+      const [hStr, mStr] = hhmm.split(":");
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? "م" : "ص";
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ampm}`;
+    }
+    function getNextPrayerInfo(timings) {
+      const prayers = [
+        { key: "Fajr", name: "الفجر" }, { key: "Sunrise", name: "الشروق" },
+        { key: "Dhuhr", name: "الظهر" }, { key: "Asr", name: "العصر" },
+        { key: "Maghrib", name: "المغرب" }, { key: "Isha", name: "العشاء" }
+      ];
+      const now = new Date();
+      const nowSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+      for (let p of prayers) {
+        const [h, m] = cleanTime(timings[p.key]).split(":").map(Number);
+        const pSec = h*3600 + m*60;
+        if (pSec > nowSec) return { key: p.key, name: p.name, diff: pSec - nowSec };
+      }
+      const src = tomorrowTimings && tomorrowTimings.timings ? tomorrowTimings.timings : timings;
+      const [fh, fm] = cleanTime(src.Fajr).split(":").map(Number);
+      return { key: "Fajr", name: "الفجر", diff: (24*3600 - nowSec) + fh*3600 + fm*60 };
+    }
+    function renderPrayerTimes() {
+      if (!cachedTimings || cachedTimings.dateKey !== localDateKey()) return;
+      document.getElementById("hijriDate").textContent = cachedTimings.hijri || "مواقيت الصلاة";
+      const t = cachedTimings.timings;
+      const next = getNextPrayerInfo(t);
+      document.getElementById("nextPrayerName").textContent = "الصلاة القادمة: " + next.name;
+      const hrs = String(Math.floor(next.diff/3600)).padStart(2,"0");
+      const mins = String(Math.floor((next.diff%3600)/60)).padStart(2,"0");
+      const secs = String(next.diff%60).padStart(2,"0");
+      document.getElementById("prayerCountdown").textContent = `${hrs}:${mins}:${secs}`;
+      const rows = [
+        { key: "Fajr", name: "الفجر" }, { key: "Sunrise", name: "الشروق" },
+        { key: "Dhuhr", name: "الظهر" }, { key: "Asr", name: "العصر" },
+        { key: "Maghrib", name: "المغرب" }, { key: "Isha", name: "العشاء" }
+      ];
+      document.getElementById("prayerList").innerHTML = rows.map(r => `
+        <div class="prayer-row ${next.key === r.key ? "next-highlight" : ""}">
+          <span>${r.name}</span><span class="prayer-time">${format12(cleanTime(t[r.key]))}</span>
+        </div>`).join("");
+    }
+    let lastSeenDateKey = localDateKey();
+    setInterval(() => {
+      const nowKey = localDateKey();
+      if (nowKey !== lastSeenDateKey) { lastSeenDateKey = nowKey; location.reload(); return; }
+      if (cachedTimings) renderPrayerTimes();
+    }, 1000);
+
+    // التنقل والتنبيهات
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    function playGentleBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    let reminderTimer = null;
+    let nextReminderAt = 0;
+    let reminderEveryMs = 0;
+    const remindersList = [
+      "استغفر الله العظيم وأتوب إليه 🌿",
+      "اللهم صلِّ وسلم على نبينا محمد ﷺ",
+      "سبحان الله وبحمده، سبحان الله العظيم",
+      "لا تنسَ وردك اليومي من القرآن 📖"
+    ];
+    function fireReminder() {
+      const msg = remindersList[Math.floor(Math.random() * remindersList.length)];
+      playGentleBeep();
+      showToast(msg);
+      if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+    }
+    function scheduleReminder() {
+      clearTimeout(reminderTimer);
+      reminderTimer = setTimeout(() => {
+        fireReminder();
+        nextReminderAt = Date.now() + reminderEveryMs;
+        scheduleReminder();
+      }, Math.max(0, nextReminderAt - Date.now()));
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && reminderEveryMs && nextReminderAt && Date.now() >= nextReminderAt) {
+        fireReminder();
+        nextReminderAt = Date.now() + reminderEveryMs;
+        scheduleReminder();
+      }
+    });
+    function toggleReminder() {
+      const btn = document.getElementById("reminderToggleBtn");
+      const status = document.getElementById("reminderStatus");
+      if (reminderEveryMs) {
+        clearTimeout(reminderTimer);
+        reminderTimer = null;
+        reminderEveryMs = 0;
+        nextReminderAt = 0;
+        btn.textContent = "تفعيل التذكير الآن";
+        btn.style.background = "var(--primary)";
+        status.textContent = "التذكير متوقف.";
+        return;
+      }
+      const mins = parseInt(document.getElementById("reminderMinutes").value, 10);
+      reminderEveryMs = mins * 60 * 1000;
+      nextReminderAt = Date.now() + reminderEveryMs;
+      playGentleBeep();
+      showToast("تم تفعيل التذكير كل " + mins + " دقيقة 🔔");
+      scheduleReminder();
+      btn.textContent = "إيقاف التذكير";
+      btn.style.background = "#9b2c2c";
+      status.textContent = "✅ التذكير يعمل أثناء بقاء التطبيق مفتوحاً (كل " + mins + " دقيقة).";
+    }
+
+    // شاشة البداية
+    function hideSplash() {
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("hide");
+    }
+    setTimeout(hideSplash, 2200);
+
+    // نصيحة كل يوم مع المصدر
+    const dailyTips = [
+      { text: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", source: "المصدر: سورة الرعد، الآية 28" },
+      { text: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", source: "المصدر: سورة البقرة، الآية 152" },
+      { text: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", source: "المصدر: سورة الشرح، الآية 6" },
+      { text: "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ", source: "المصدر: سورة غافر، الآية 60" },
+      { text: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", source: "المصدر: سورة إبراهيم، الآية 7" },
+      { text: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", source: "المصدر: سورة الطلاق، الآية 3" },
+      { text: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", source: "المصدر: سورة البقرة، الآية 286" },
+      { text: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ", source: "المصدر: سورة العنكبوت، الآية 45" },
+      { text: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى", source: "المصدر: صحيح البخاري 1، وصحيح مسلم 1907" },
+      { text: "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ", source: "المصدر: صحيح مسلم 223" },
+      { text: "أحب الأعمال إلى الله أدومها وإن قلّ", source: "المصدر: صحيح البخاري 6464، وصحيح مسلم 783" },
+      { text: "الدين النصيحة", source: "المصدر: صحيح مسلم 55" },
+      { text: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", source: "المصدر: صحيح البخاري 13، وصحيح مسلم 45" },
+      { text: "من حسن إسلام المرء تركه ما لا يعنيه", source: "المصدر: سنن الترمذي 2317" }
+    ];
+    function renderDailyTip() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      const tip = dailyTips[dayOfYear % dailyTips.length];
+      document.getElementById("dailyTipText").textContent = tip.text;
+      document.getElementById("dailyTipSource").textContent = tip.source;
+    }
+
+    // القبلة
+    const cityCoords = {};
+    Object.values(PLACE_BY_VALUE).forEach(place => {
+      cityCoords[place[0]] = [place[2], place[3], place[1].split(" - ")[0]];
+    });
+    let qiblaBearingValue = 0;
+    let compassHeading = null;
+    function qiblaBearing(lat, lon) {
+      const kaabaLat = 21.4225 * Math.PI / 180;
+      const kaabaLon = 39.8262 * Math.PI / 180;
+      const phi = lat * Math.PI / 180;
+      const deltaLon = kaabaLon - lon * Math.PI / 180;
+      const y = Math.sin(deltaLon);
+      const x = Math.cos(phi) * Math.tan(kaabaLat) - Math.sin(phi) * Math.cos(deltaLon);
+      return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+    function renderQibla() {
+      const coords = cityCoords[state.city] || cityCoords["Sanaa|Yemen|4"];
+      qiblaBearingValue = qiblaBearing(coords[0], coords[1]);
+      document.getElementById("qiblaCityText").textContent = "اتجاه القبلة من " + coords[2];
+      document.getElementById("qiblaBearing").textContent = Math.round(qiblaBearingValue) + "° من الشمال";
+      updateQiblaArrow();
+    }
+    function updateQiblaArrow() {
+      const arrow = document.getElementById("qiblaArrow");
+      if (!arrow) return;
+      const rotation = compassHeading === null ? qiblaBearingValue : qiblaBearingValue - compassHeading;
+      arrow.style.transform = `rotate(${rotation}deg)`;
+    }
+    function onDeviceOrientation(event) {
+      let heading = null;
+      if (typeof event.webkitCompassHeading === "number") heading = event.webkitCompassHeading;
+      else if (typeof event.alpha === "number") heading = 360 - event.alpha;
+      if (heading !== null && !Number.isNaN(heading)) {
+        compassHeading = (heading + 360) % 360;
+        updateQiblaArrow();
+        document.getElementById("qiblaStatus").textContent = "البوصلة تعمل. لفّ الجوال حتى يصير السهم لأعلى، فهذا اتجاه القبلة.";
+      }
+    }
+    async function enableCompass() {
+      const status = document.getElementById("qiblaStatus");
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          const permission = await DeviceOrientationEvent.requestPermission();
+          if (permission !== "granted") {
+            status.textContent = "لم يتم السماح بالبوصلة. الزاوية الظاهرة هي اتجاه القبلة من الشمال.";
+            return;
+          }
+        }
+        window.addEventListener("deviceorientationabsolute", onDeviceOrientation, true);
+        window.addEventListener("deviceorientation", onDeviceOrientation, true);
+        status.textContent = "تم تفعيل البوصلة. حرّك الجوال على شكل رقم 8 للمعايرة، وابتعد عن الحديد والمغناطيس.";
+      } catch (e) {
+        status.textContent = "تعذر تشغيل البوصلة في هذا الجهاز. الزاوية الظاهرة هي اتجاه القبلة من الشمال.";
+      }
+    }
+
+
+    // الإعدادات والمظهر والإشعارات المجدولة
+    function applyTheme() {
+      const theme = state.settings.theme || "auto";
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = theme === "auto" ? (prefersLight ? "light" : "dark") : theme;
+      document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+    }
+    if (window.matchMedia) {
+      const media = window.matchMedia("(prefers-color-scheme: light)");
+      if (media.addEventListener) media.addEventListener("change", applyTheme);
+    }
+    function renderSettings() {
+      document.getElementById("themeSelect").value = state.settings.theme || "auto";
+      document.getElementById("fontSizeSelect").value = state.settings.fontScale || "1";
+      document.getElementById("prayerNotificationsToggle").checked = !!state.settings.prayerNotifications;
+      document.getElementById("tipNotificationsToggle").checked = !!state.settings.tipNotifications;
+      document.getElementById("tipNotificationTime").value = state.settings.tipTime || "07:00";
+      document.getElementById("dhikrNotificationsToggle").checked = !!state.settings.dhikrNotifications;
+      document.getElementById("dhikrNotificationMinutes").value = state.settings.dhikrMinutes || "30";
+      applyTheme();
+    }
+    function saveSettingsFromUI() {
+      state.settings = {
+        theme: document.getElementById("themeSelect").value,
+        fontScale: document.getElementById("fontSizeSelect").value,
+        prayerNotifications: document.getElementById("prayerNotificationsToggle").checked,
+        tipNotifications: document.getElementById("tipNotificationsToggle").checked,
+        tipTime: document.getElementById("tipNotificationTime").value || "07:00",
+        dhikrNotifications: document.getElementById("dhikrNotificationsToggle").checked,
+        dhikrMinutes: document.getElementById("dhikrNotificationMinutes").value
+      };
+      safeSet("wirdi_v2_state", state);
+      applyTheme();
+    }
+    function localNotificationsPlugin() {
+      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
+        ? window.Capacitor.Plugins.LocalNotifications : null;
+    }
+    function setNotificationStatus(message) {
+      const el = document.getElementById("notificationStatus");
+      if (el) el.textContent = message;
+    }
+    async function ensureNotificationPermission(plugin) {
+      let permission = await plugin.checkPermissions();
+      if (permission.display !== "granted") permission = await plugin.requestPermissions();
+      return permission.display === "granted";
+    }
+    async function cancelScheduledNotifications(plugin) {
+      try {
+        const pending = await plugin.getPending();
+        const ours = (pending.notifications || []).filter(n => n.id >= 1000 && n.id < 10000);
+        if (ours.length) await plugin.cancel({ notifications: ours.map(n => ({ id: n.id })) });
+      } catch (e) {}
+    }
+    function tipForDate(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((date - start) / 86400000);
+      return dailyTips[dayOfYear % dailyTips.length];
+    }
+    async function applyNotificationSettings(showMessage = false) {
+      saveSettingsFromUI();
+      const plugin = localNotificationsPlugin();
+      if (!plugin) {
+        setNotificationStatus("⚠️ إضافة الإشعارات المحلية غير مثبتة بعد في مشروع أندرويد. ثبّت @capacitor/local-notifications ثم شغّل npx cap sync android، وبعدها بتشتغل الإشعارات حتى والتطبيق مغلق.");
+        if (showMessage) showToast("يلزم تثبيت إضافة الإشعارات أولاً");
+        return false;
+      }
+      try {
+        if (!(await ensureNotificationPermission(plugin))) {
+          setNotificationStatus("⚠️ لم يتم السماح بالإشعارات. فعّلها من إعدادات الجوال > التطبيقات > ذِكر > الإشعارات.");
+          return false;
+        }
+        if (plugin.createChannel) {
+          await plugin.createChannel({
+            id: "dhikr_reminders", name: "تذكيرات ذِكر",
+            description: "مواقيت الصلاة ونصيحة اليوم وتذكير الذكر",
+            importance: 5, visibility: 1, vibration: true
+          });
+        }
+        await cancelScheduledNotifications(plugin);
+        const notifications = [];
+        const now = new Date();
+
+        if (state.settings.prayerNotifications) {
+          const [city, country, methodText] = state.city.split("|");
+          const method = parseInt(methodText || "4", 10);
+          const prayerNames = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+          for (let dayOffset = 0; dayOffset < 7; dayOffset++) {
+            const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset);
+            let data = null;
+            const cached = readPrayerCache(state.city, localDateKey(date));
+            if (cached) data = { timings: cached.timings };
+            else {
+              try { data = await fetchOneDay(city, country, date, method); } catch (e) { data = null; }
+            }
+            if (!data) continue;
+            Object.keys(prayerNames).forEach((key, index) => {
+              const [h, m] = cleanTime(data.timings[key]).split(":").map(Number);
+              const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m, 0);
+              if (at > now) notifications.push({
+                id: 1000 + dayOffset * 10 + index,
+                title: "حان وقت صلاة " + prayerNames[key] + " 🕌",
+                body: "تقبّل الله صلاتك. افتح ذِكر لعرض مواقيت اليوم.",
+                schedule: { at, allowWhileIdle: true },
+                channelId: "dhikr_reminders", smallIcon: "ic_launcher"
+              });
+            });
+          }
+        }
+
+        if (state.settings.tipNotifications) {
+          const [tipHour, tipMinute] = (state.settings.tipTime || "07:00").split(":").map(Number);
+          for (let dayOffset = 0; dayOffset < 7; dayOffset++) {
+            const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset, tipHour, tipMinute, 0);
+            if (at <= now) continue;
+            const tip = tipForDate(at);
+            notifications.push({
+              id: 2000 + dayOffset,
+              title: "🌿 نصيحة اليوم من ذِكر",
+              body: tip.text + "\n" + tip.source,
+              schedule: { at, allowWhileIdle: true },
+              channelId: "dhikr_reminders", smallIcon: "ic_launcher"
+            });
+          }
+        }
+
+        if (state.settings.dhikrNotifications) {
+          const everyMs = parseInt(state.settings.dhikrMinutes || "30", 10) * 60 * 1000;
+          for (let i = 1; i <= 48; i++) {
+            const at = new Date(now.getTime() + everyMs * i);
+            notifications.push({
+              id: 3000 + i,
+              title: "🌿 تذكير بالذكر",
+              body: remindersList[i % remindersList.length],
+              schedule: { at, allowWhileIdle: true },
+              channelId: "dhikr_reminders", smallIcon: "ic_launcher"
+            });
+          }
+        }
+
+        if (notifications.length) await plugin.schedule({ notifications });
+        setNotificationStatus(notifications.length
+          ? `✅ تمت جدولة ${notifications.length} إشعاراً. بتوصلك حتى لو أغلقت التطبيق، وافتح التطبيق مرة كل كم يوم لتجديد جدول الصلاة.`
+          : "الإشعارات متوقفة حالياً. فعّل خياراً واحداً على الأقل ثم اضغط تفعيل وجدولة الإشعارات.");
+        if (showMessage && notifications.length) showToast("تم تفعيل الإشعارات 🔔");
+        return true;
+      } catch (e) {
+        setNotificationStatus("⚠️ تعذرت جدولة الإشعارات. تأكد من السماح بالإشعارات والمنبهات الدقيقة للتطبيق من إعدادات الجوال.");
+        return false;
+      }
+    }
+    async function testNotification() {
+      const plugin = localNotificationsPlugin();
+      if (!plugin) {
+        setNotificationStatus("⚠️ إضافة الإشعارات المحلية غير مثبتة بعد، فما أقدر أرسل إشعار تجربة والتطبيق مغلق.");
+        return;
+      }
+      try {
+        if (!(await ensureNotificationPermission(plugin))) {
+          setNotificationStatus("⚠️ لم يتم السماح بالإشعارات بعد.");
+          return;
+        }
+        await plugin.schedule({ notifications: [{
+          id: 9999, title: "🔔 تجربة إشعار من ذِكر",
+          body: "الإشعارات تشتغل. تقدر تغلق التطبيق وبتوصلك التنبيهات المجدولة.",
+          schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true },
+          channelId: "dhikr_reminders", smallIcon: "ic_launcher"
+        }]});
+        setNotificationStatus("✅ بيوصلك إشعار التجربة بعد 5 ثوانٍ. جرّب تغلق التطبيق الآن.");
+      } catch (e) {
+        setNotificationStatus("⚠️ تعذر إرسال إشعار التجربة. تأكد من صلاحيات الإشعارات.");
+      }
+    }
+
+    populateCitySelect();
+    renderSettings();
+    renderDailyTip();
+    renderQibla();
+    renderTasbihAndWird();
+    setAdhkarMode(new Date().getHours() >= 12 ? "evening" : "morning");
+    fetchPrayerTimes();
+  </script>
+</body>
+</html>
