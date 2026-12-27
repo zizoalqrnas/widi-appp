@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -71,3 +74,14 @@ jobs:
         with:
           name: dhikr-app-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish direct APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk dhikr.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dhikr.apk --clobber
+          else
+            gh release create latest dhikr.apk --title "تطبيق ذِكر - أحدث نسخة" --notes "تنزيل مباشر لأحدث نسخة من تطبيق ذِكر بدون فك ضغط."
+          fi
